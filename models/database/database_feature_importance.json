@@ -1,0 +1,19 @@
+{
+  "has_drop": 0.13247372210025787,
+  "query_type": 0.12267756462097168,
+  "failed_logins": 0.12017229199409485,
+  "has_or_true": 0.1078030914068222,
+  "is_off_hours": 0.08663387596607208,
+  "rows_exported": 0.08291904628276825,
+  "has_union": 0.06704734265804291,
+  "distinct_tables": 0.054253023117780685,
+  "hour_of_day": 0.04570320248603821,
+  "query_volume_30m": 0.037804264575242996,
+  "rows_returned": 0.029159972444176674,
+  "has_information_schema": 0.02546548657119274,
+  "query_length": 0.02439490146934986,
+  "has_sleep": 0.02193429321050644,
+  "special_chars": 0.01528344675898552,
+  "bytes_transferred": 0.013158151879906654,
+  "is_admin_command": 0.01311632338911295
+}

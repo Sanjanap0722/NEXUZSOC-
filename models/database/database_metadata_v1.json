@@ -1,0 +1,63 @@
+{
+  "model_type": "Database Threat Analytics",
+  "version": "v1",
+  "xgb_algorithm": "XGBoost",
+  "if_algorithm": "Isolation Forest",
+  "datasets": [
+    "Synthetic \u2014 Behavioral DB Logs"
+  ],
+  "future_datasets": [
+    "CICIDS SQL traces",
+    "PostgreSQL audit logs",
+    "MySQL general query logs",
+    "Microsoft SQL Server audit logs"
+  ],
+  "features": [
+    "hour_of_day",
+    "is_off_hours",
+    "query_type",
+    "rows_returned",
+    "rows_exported",
+    "failed_logins",
+    "query_length",
+    "distinct_tables",
+    "query_volume_30m",
+    "bytes_transferred",
+    "is_admin_command",
+    "special_chars",
+    "has_union",
+    "has_or_true",
+    "has_sleep",
+    "has_drop",
+    "has_information_schema"
+  ],
+  "attack_classes": [
+    "BENIGN",
+    "BULK_EXPORT",
+    "DB_BRUTE_FORCE",
+    "GENERIC_ANOMALY",
+    "OFF_HOURS_ACCESS",
+    "SCHEMA_DESTRUCTION",
+    "SQL_INJECTION"
+  ],
+  "training_rows": 150000,
+  "roc_auc": 0.9987,
+  "scale_pos_weight": 0.5,
+  "if_contamination": 0.5,
+  "if_training_data": "BENIGN training split only",
+  "scaler": "StandardScaler on IF features",
+  "risk_formula": "0.4*XGB + 0.3*IF + 0.2*asset + 0.1*threat_intel",
+  "thehive_threshold": 0.8,
+  "if_override_rule": "IF score > 0.90 \u2192 force risk >= 0.82",
+  "shap_available": false,
+  "explainability": "feature_importance + alert_reason_map (SHAP if installed)",
+  "feature_map": {
+    "query_type": "0=SELECT 1=INSERT 2=UPDATE 3=DROP 4=AUTH",
+    "special_chars": "presence of ' -- ; /* in query",
+    "has_union": "UNION SELECT detected",
+    "has_or_true": "OR 1=1 pattern detected",
+    "has_sleep": "sleep() benchmark() detected",
+    "has_drop": "DROP TABLE detected",
+    "has_information_schema": "information_schema access detected"
+  }
+}

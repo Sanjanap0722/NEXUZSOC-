@@ -1,0 +1,42 @@
+{
+  "model_type": "Endpoint EDR",
+  "version": "v1",
+  "xgb_algorithm": "XGBoost",
+  "if_algorithm": "Isolation Forest",
+  "datasets": [
+    "BETH",
+    "Mordor"
+  ],
+  "features": [
+    "processId",
+    "parentProcessId",
+    "userId",
+    "eventId",
+    "threadId",
+    "argsNum",
+    "returnValue",
+    "process_freq",
+    "process_is_rare",
+    "parent_freq",
+    "hour_of_day",
+    "is_off_hours",
+    "is_night",
+    "cmd_length",
+    "has_base64",
+    "has_powershell",
+    "has_admin_tools",
+    "pid_depth"
+  ],
+  "attack_classes": [
+    "BENIGN",
+    "MALICIOUS",
+    "SUSPICIOUS"
+  ],
+  "training_rows": 178872,
+  "if_contamination": 0.02,
+  "if_training_data": "BENIGN training split only",
+  "scaler": "StandardScaler on IF features",
+  "risk_formula": "0.6*(MALICIOUS+SUSPICIOUS conf) + 0.4*IF_anomaly",
+  "thehive_threshold": 0.8,
+  "if_override_rule": "IF score > 0.90 \u2192 force risk >= 0.82"
+}

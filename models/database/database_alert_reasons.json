@@ -1,0 +1,15 @@
+{
+  "has_union": "Possible SQL Injection via UNION operator",
+  "has_or_true": "Possible SQL Injection via OR 1=1 pattern",
+  "has_sleep": "Possible Blind SQL Injection via sleep()/benchmark()",
+  "has_drop": "Possible Schema Destruction via DROP TABLE",
+  "has_information_schema": "Possible DB Reconnaissance via information_schema",
+  "rows_exported": "Potential Data Exfiltration \u2014 high row export count",
+  "bytes_transferred": "Potential Data Exfiltration \u2014 high bytes transferred",
+  "failed_logins": "Possible Brute Force \u2014 repeated login failures",
+  "is_off_hours": "Suspicious Off-Hours Database Access",
+  "query_volume_30m": "Abnormal Query Volume in 30-minute window",
+  "special_chars": "Suspicious Special Characters in query",
+  "is_admin_command": "Privileged Admin Command executed",
+  "distinct_tables": "Unusual number of tables accessed in session"
+}

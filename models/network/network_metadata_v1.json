@@ -1,0 +1,148 @@
+{
+  "model_type": "Network IDS",
+  "version": "v1",
+  "xgb_algorithm": "XGBoost",
+  "if_algorithm": "Isolation Forest",
+  "datasets": [
+    "CIC-IDS2017",
+    "UNSW-NB15"
+  ],
+  "features": [
+    "duration",
+    "bytes_in",
+    "bytes_out",
+    "packets_in",
+    "packets_out",
+    "dst_port",
+    "syn_flag",
+    "ack_flag",
+    "psh_flag",
+    "flow_iat_mean",
+    "protocol",
+    "pkt_rate",
+    "byte_rate",
+    "is_well_known_port"
+  ],
+  "attack_classes": [
+    "Analysis",
+    "BENIGN",
+    "Backdoor",
+    "DDoS",
+    "DoS",
+    "Exploits",
+    "FTP-Patator",
+    "Fuzzers",
+    "Generic",
+    "Infiltration",
+    "PortScan",
+    "Reconnaissance",
+    "SSH-Patator",
+    "Shellcode",
+    "Web Attack \ufffd Brute Force",
+    "Web Attack \ufffd Sql Injection",
+    "Web Attack \ufffd XSS",
+    "Worms"
+  ],
+  "training_rows": 568114,
+  "roc_auc": 0.9927,
+  "if_contamination": 0.5,
+  "if_training_data": "BENIGN training split only",
+  "scaler": "StandardScaler on IF features",
+  "log_transformed": [
+    "bytes_in",
+    "bytes_out",
+    "pkt_rate",
+    "byte_rate",
+    "duration"
+  ],
+  "outlier_clipping": "1st-99th percentile",
+  "risk_formula": "0.4*XGB + 0.3*IF + 0.2*asset + 0.1*threat_intel",
+  "thehive_threshold": 0.8,
+  "if_override_rule": "IF score > 0.90 \u2192 force risk >= 0.82",
+  "feature_ranges": {
+    "duration": {
+      "min": 1.9999980000026663e-06,
+      "max": 18.44114886632619,
+      "mean": 6.364292275252093,
+      "std": 6.126395635370213
+    },
+    "bytes_in": {
+      "min": 0.0,
+      "max": 9.700207901150696,
+      "mean": 3.4617974876795428,
+      "std": 2.454333059802761
+    },
+    "bytes_out": {
+      "min": 0.0,
+      "max": 9.809972161135082,
+      "mean": 0.7746452618621246,
+      "std": 2.2277500272005586
+    },
+    "packets_in": {
+      "min": 1.0,
+      "max": 62.0,
+      "mean": 4.972829396916816,
+      "std": 8.737081465485623
+    },
+    "packets_out": {
+      "min": 0.0,
+      "max": 52.0,
+      "mean": 3.6766106802507945,
+      "std": 7.512227740430076
+    },
+    "dst_port": {
+      "min": 0.0,
+      "max": 57455.869999999995,
+      "mean": 3934.0358912823835,
+      "std": 11322.115387732534
+    },
+    "syn_flag": {
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "ack_flag": {
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "psh_flag": {
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "flow_iat_mean": {
+      "min": 0.0,
+      "max": 166.63365557999873,
+      "mean": 9.424121387316571,
+      "std": 31.236293973306886
+    },
+    "protocol": {
+      "min": 0.0,
+      "max": 17.0,
+      "mean": 2.8161706981345294,
+      "std": 5.727848677874722
+    },
+    "pkt_rate": {
+      "min": 0.0,
+      "max": 12.71690123379177,
+      "mean": 2.5978413122057153,
+      "std": 4.594536846536335
+    },
+    "byte_rate": {
+      "min": 0.0,
+      "max": 19.40150996071409,
+      "mean": 10.714659420216151,
+      "std": 5.166904742853219
+    },
+    "is_well_known_port": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.7251255909905406,
+      "std": 0.4464513625515752
+    }
+  }
+}

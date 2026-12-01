@@ -1,0 +1,4 @@
+{
+    "type": "NotFoundError",
+    "message": "/api/v1/caseTemplate"
+}
